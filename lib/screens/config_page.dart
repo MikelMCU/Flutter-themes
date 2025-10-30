@@ -10,7 +10,7 @@ class ConfigPage extends StatelessWidget {
         primary: Color.fromARGB(255, 230, 198, 17),
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: Color.fromARGB(255, 157, 76, 175),
+        backgroundColor: Color.fromARGB(255, 11, 207, 106),
         titleTextStyle: TextStyle(
           color: Colors.white,
           fontSize: 20,
