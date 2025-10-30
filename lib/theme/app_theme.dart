@@ -1,41 +1,52 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static final lightTheme = ThemeData(
-    brightness: Brightness.light,
-    primarySwatch: Colors.blue,
-    scaffoldBackgroundColor: Colors.white,
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color.fromARGB(255, 3, 31, 82),
-      titleTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 20,
-        fontWeight: FontWeight.bold,
+  // Tema claro con color dinámico
+  static ThemeData lightTheme(MaterialColor primarySwatch) {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      colorScheme: ColorScheme.fromSwatch(primarySwatch: primarySwatch),
+      scaffoldBackgroundColor: Colors.white,
+      appBarTheme: AppBarTheme(
+        backgroundColor: primarySwatch.shade700,
+        titleTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+        iconTheme: const IconThemeData(color: Colors.white),
+        centerTitle: true,
       ),
-      iconTheme: IconThemeData(color: Colors.white),
-      centerTitle: true,
-    ),
-    textTheme: const TextTheme(
-      bodyLarge: TextStyle(fontSize: 18, color: Colors.black87),
-    ),
-  );
+      textTheme: const TextTheme(
+        bodyLarge: TextStyle(fontSize: 18, color: Colors.black87),
+      ),
+    );
+  }
 
-  static final darkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primarySwatch: Colors.deepOrange,
-    scaffoldBackgroundColor: Colors.black,
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Colors.deepOrange,
-      titleTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 20,
-        fontWeight: FontWeight.bold,
+  // Tema oscuro con color dinámico
+  static ThemeData darkTheme(MaterialColor primarySwatch) {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      colorScheme: ColorScheme.fromSwatch(
+        primarySwatch: primarySwatch,
+        brightness: Brightness.dark,
       ),
-      iconTheme: IconThemeData(color: Colors.white),
-      centerTitle: true,
-    ),
-    textTheme: const TextTheme(
-      bodyLarge: TextStyle(fontSize: 18, color: Colors.white),
-    ),
-  );
+      scaffoldBackgroundColor: Colors.black,
+      appBarTheme: AppBarTheme(
+        backgroundColor: primarySwatch.shade700,
+        titleTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+        iconTheme: const IconThemeData(color: Colors.white),
+        centerTitle: true,
+      ),
+      textTheme: const TextTheme(
+        bodyLarge: TextStyle(fontSize: 18, color: Colors.white),
+      ),
+    );
+  }
 }
